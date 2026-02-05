@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex - Filtrado Lógico Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="Pokedex-logo.png" alt="Logo de PokéDex" class="logo">
+            <p class="subtitle">Sistema avanzado de búsqueda y filtrado de Pokémon</p>
+        </header>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-content">
+                <!-- Text Search -->
+                <div class="search-group">
+                    <label for="searchInput" class="label">Buscar por Nombre o Nº:</label>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="input" 
+                        placeholder="Ej: Pikachu o 25"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Type Filter -->
+                <div class="filter-group">
+                    <label for="typeFilter" class="label">Filtrar por Tipo:</label>
+                    <select id="typeFilter" class="select" multiple size="1">
+                        <option value="" selected>Todos los tipos</option>
+                    </select>
+                    <span class="hint">🔹 Ctrl+Click para múltiples selecciones</span>
+                </div>
+
+                <!-- NOT Operator -->
+                <div class="toggle-group">
+                    <label class="label">Modo Búsqueda:</label>
+                    <div class="toggle-container">
+                        <input 
+                            type="checkbox" 
+                            id="notOperator" 
+                            class="toggle-checkbox"
+                        >
+                        <label for="notOperator" class="toggle-label">
+                            <span class="toggle-text">Incluir</span>
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-text">Excluir (NOT)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="button-group">
+                    <button id="resetBtn" class="btn-reset">↻ Reiniciar Filtros</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando Pokémon...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state hidden">
+            <div class="error-icon"></div>
+            <h3>Error al cargar los datos</h3>
+            <p id="errorMessage"></p>
+            <button id="retryBtn" class="btn-retry">Reintentar</button>
+        </div>
+
+        <!-- Results Info -->
+        <div id="resultsInfo" class="results-info hidden">
+            <span>Mostrando <strong id="resultCount">0</strong> de <strong id="totalCount">0</strong> Pokémon</span>
+        </div>
+
+        <!-- Pokemon Grid -->
+        <div id="pokemonGrid" class="pokemon-grid hidden">
+            <!-- Las tarjetas se insertarán aquí dinámicamente -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon"></div>
+            <h3>No se encontraron Pokémon</h3>
+            <p>Intenta cambiar los filtros para ver resultados</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
